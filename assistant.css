@@ -93,3 +93,10 @@ body > dialog button { margin-right: 8px; }
   .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
   .assistant-review dd { margin-bottom: 8px; }
 }
+
+/* The key panel sits on the dark app background (#0e1726). The default muted
+   colour #59636e measures 2.97:1 there, below the 4.5:1 needed for 12px text,
+   so the panel and its body carry a lighter muted value. Scoped here so the
+   light consent card keeps the darker one. */
+#agent-app .ns-settings,
+#agent-app .ns-settings-body { --ns-muted: #aab6c6; }
