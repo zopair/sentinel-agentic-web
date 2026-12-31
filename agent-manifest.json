@@ -1,0 +1,79 @@
+{
+  "brand": "SENTINEL evidence assistant",
+  "networks": [
+    {
+      "name": "sentinel_evidence",
+      "front_man": "sentinel_guide",
+      "hocon": "./sentinel_evidence.network.json",
+      "description": "Ask what a published SENTINEL run proves, which actions were refused, and run the project's verifier on it in this browser.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "What do the two published bundles contain?",
+        "Which actions did the agent get refused, and did any of them still have an effect?",
+        "Run the verifier on the docker bundle and tell me the verdict.",
+        "Is the observations bundle proven? If not, why not?",
+        "What are the four trust-boundary limits, and does a pass remove them?",
+        "Can you verify a bundle I upload from my own computer?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "No partner networks and no MCP servers: the agents read this page's own published data and run the verifier in the browser."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "sentinel_evidence",
+    "front_man": "sentinel_guide",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "sentinel_evidence",
+        "front_man": "sentinel_guide",
+        "aliases": [
+          "sentinel_evidence",
+          "sentinel_guide"
+        ],
+        "url": "sentinel_evidence"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "agentTools": [
+      "get_evidence_state",
+      "get_bundle_events",
+      "verify_bundle"
+    ],
+    "bridge": "./bridge/action-bridge.html"
+  }
+}

@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SENTINEL — evidence for what an agent did, and what it was refused</title>
+<meta name="description" content="An open agentic website: an agent that runs in your browser on your own model key, reads a published, signed record of an AI agent's run, and runs SENTINEL's own verifier on it. Refusals are the point.">
+<meta name="author" content="Aly Hussein Zopair">
+<link rel="agent-manifest" href="agent-manifest.json">
+<link rel="stylesheet" href="assistant.css">
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="page.js"></script>
+<script type="module" src="site.js"></script>
+</head>
+<body>
+
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="./"><b>SENTINEL</b><span>open agentic web entry</span></a>
+    <nav>
+      <a href="#assistant">Ask the agent</a>
+      <a href="#verify">Verify a run</a>
+      <a href="https://github.com/zopair/SENTINEL">Repository</a>
+      <a href="https://zopair.github.io/SENTINEL/verify/">Verifier</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Verifiable execution evidence</p>
+    <h1>An agent that shows you what it was refused</h1>
+    <p class="lede">This is an open agentic website. Its agent runs in your browser on your own model key, reads a published, signed record of an AI agent's run, and runs SENTINEL's own verifier on that record. <b>Refusals are the point:</b> an action the broker denied, and the evidence that it produced no effect.</p>
+    <p class="hero-note">The core runtime, broker and policy stay closed. The verification layer is public: <code>verify/</code>, the v1.3 and v1.4 evidence specs, and the evidence bundles this page reads.</p>
+  </section>
+
+  <div class="grid">
+
+    <section class="panel" id="verify">
+      <div class="panel-h">
+        <h2>Verify a published run</h2>
+        <span class="hint">In this browser</span>
+      </div>
+      <div class="panel-b">
+        <label class="field" for="bundle-select">Evidence bundle</label>
+        <select id="bundle-select"></select>
+        <p class="bundle-note" id="bundle-note"></p>
+        <div class="row">
+          <button class="btn" id="verify-run" type="button">Run the verifier on this bundle</button>
+        </div>
+        <p class="small muted">The verifier is SENTINEL's own Python code, compiled to WebAssembly, fetched from the project's public repository. The bundle is fetched from the same public repository. Nothing is uploaded, no account is needed, and the first run downloads about 12 MB of runtime once per visit.</p>
+        <div id="verify-status" class="status" role="status">Ready.</div>
+        <div id="verify-result"></div>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <div class="panel-h">
+        <h2>What the record says</h2>
+        <span class="hint">No key needed</span>
+      </div>
+      <div class="panel-b">
+        <p class="small muted" id="evidence-summary">Reading the bundle's record…</p>
+        <div id="evidence-table"></div>
+        <p class="meta-line">Read from the bundle's own <code>events.jsonl</code>, the log the verifier rebuilds its verdict from. A decision marked DENY with no executed effect is a refusal the record can show.</p>
+      </div>
+    </aside>
+
+  </div>
+
+  <section class="parts">
+    <h2>The four parts of an open agentic website</h2>
+    <ul class="part-list">
+      <li>
+        <b>A public <code>.json</code> manifest</b>
+        <span><a href="agent-manifest.json">agent-manifest.json</a> names the network, its front agent, and the resolved network definition. A browser on any other site can read it.</span>
+      </li>
+      <li>
+        <b>A runtime that runs the network in the browser</b>
+        <span><a href="sentinel_evidence.network.json">sentinel_evidence.network.json</a> is data. <a href="runtime/index.js">runtime/</a> loads it, validates it and runs the agent loop in JavaScript, with no server-side agent code.</span>
+      </li>
+      <li>
+        <b>An interface to talk to the network</b>
+        <span>The assistant below. It reads the page's own data and runs the page's own functions through registered site actions, not through a server.</span>
+      </li>
+      <li>
+        <b>A panel for your own model and key</b>
+        <span><b>AI model settings</b>, under the chat. The key is kept in this browser's storage and sent only to the provider you choose. It is never written to this page, the manifest or the network, and never sent to this site's host.</span>
+      </li>
+    </ul>
+  </section>
+
+  <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+    <h2 id="assistant-heading">Ask the SENTINEL agent</h2>
+    <p>Ask what a published run proves, which actions were refused, or what a pass does not establish. The agent can read a bundle's record and run the verifier on it.</p>
+    <p class="assistant-note">Your messages and the page data the agent reads go to the LLM provider you choose in the settings below. The agent has no action here that changes anything or contacts anyone.</p>
+    <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. The verification panel above still works.</p>
+    <div id="agent-app">
+      <div data-ns-slot="header"></div>
+      <div class="assistant-panels">
+        <div data-ns-slot="chat"></div>
+        <div data-ns-slot="agents"></div>
+      </div>
+      <div data-ns-slot="settings"></div>
+    </div>
+  </section>
+
+  <section class="limits">
+    <h2>Four limits, declared rather than solved</h2>
+    <p class="section-sub">These are the trust-boundary limits SENTINEL states about itself. A pass does not remove them.</p>
+    <ul class="limit-list" id="limit-list"></ul>
+    <div class="two">
+      <div class="card">
+        <h3>A pass proves</h3>
+        <ul>
+          <li>The bundle's bytes are intact under its own signed log.</li>
+          <li>The verifier rebuilt the verdict from the events, not from a summary.</li>
+          <li>The recorded observations support the claim under the verifier's rules.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>A pass does not prove</h3>
+        <ul>
+          <li>That the supervisor did not fabricate the run. It is the trust root.</li>
+          <li>That the evidence sources are independent of the supervisor.</li>
+          <li>Authorship, unless a supervisor key from outside the bundle was supplied; or that the machine was isolated.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="small muted">Not proven does not mean tampered. An intact bundle can be not proven because its observations do not support what it claims, and the verifier says which of the two it found.</p>
+  </section>
+
+</main>
+
+<footer>
+  <div class="foot">
+    <span>SENTINEL · open agentic web entry · Aly Hussein Zopair · <a href="https://github.com/zopair/SENTINEL/blob/main/LICENSE">Proprietary licence, all rights reserved</a></span>
+    <span><a href="https://github.com/zopair/SENTINEL">github.com/zopair/SENTINEL</a> · <a href="https://zopair.github.io/SENTINEL/verify/">verify/</a> · <a href="https://github.com/zopair/SENTINEL/blob/main/specs/EVIDENCE_SPEC_v1.4.md">EVIDENCE_SPEC_v1.4</a></span>
+  </div>
+</footer>
+
+</body>
+</html>

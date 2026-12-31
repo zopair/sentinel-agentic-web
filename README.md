@@ -25,7 +25,7 @@ verdict: what the record proves, and which actions the agent was refused.
 | `page.js` | The page's own operations: read a published bundle's record, run the verifier, render the verdict. |
 | `site-actions.js` | Registers those operations as the agent's `website_*` tools. |
 | `site.js` | Mounts the assistant. |
-| `runtime/` | The browser runtime from the challenge's `agentify-website` skill, copied unchanged. It is nsdeploy's runtime (Apache 2.0, see `runtime/LICENSE.txt`). |
+| `runtime.bundle.js` | The browser runtime from the challenge's `agentify-website` skill, bundled unchanged into one ES module so the site is a flat static folder. It is nsdeploy's runtime (Apache 2.0, see `runtime-LICENSE.txt`). |
 | `bridge/` | The action bridge other agent sites load. This site shares no actions with other sites. |
 
 The bundles and the verifier's source are fetched over CORS from
