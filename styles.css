@@ -120,3 +120,15 @@ footer{margin:56px 0 0;border-top:1px solid var(--line);background:var(--surface
 .foot{max-width:var(--max);margin:0 auto;padding:20px 24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--muted)}
 .foot a{color:var(--muted)}
 .foot a:hover{color:var(--ink)}
+
+/* The runtime's "Don't have an API key?" box is painted light, but its text colour is
+   the one meant for the dark panel, so it read as light grey on a light background.
+   Darken the box's text so it holds up on video and in a screenshot. */
+#agent-app .ns-key-help { color: #1f2328; }
+#agent-app .ns-key-help p,
+#agent-app .ns-key-help strong,
+#agent-app .ns-key-help a,
+#agent-app .ns-key-help small,
+#agent-app .ns-key-help span,
+#agent-app .ns-key-help li { color: #1f2328; }
+#agent-app .ns-key-help a { text-decoration: underline; }
