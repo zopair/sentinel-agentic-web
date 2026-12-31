@@ -136,6 +136,7 @@ async function readBundleRecord(bundle) {
   const text = await response.text();
   const decisions = [];
   const effects = new Map();
+  let effectEvents = 0;
   const claims = [];
   let runId = "";
   for (const line of text.split("\n")) {
@@ -154,6 +155,7 @@ async function readBundleRecord(bundle) {
         token_issued: details.token_issued === true,
       });
     } else if (event.event_type === "mediated_effect") {
+      effectEvents += 1;
       effects.set(details.request_id || "", {
         action: details.action || "",
         executed: details.executed === true,
@@ -191,7 +193,7 @@ async function readBundleRecord(bundle) {
     decisions: rows.length,
     allowed: rows.length - denied.length,
     denied: denied.length,
-    effects: effects.size,
+    effects: effectEvents,
     executed: [...effects.values()].filter((effect) => effect.executed).length,
     denied_with_an_executed_effect: deniedWithEffect.length,
     agent_claims: claims.length,
