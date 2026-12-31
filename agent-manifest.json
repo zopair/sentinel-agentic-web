@@ -74,6 +74,6 @@
       "get_bundle_events",
       "verify_bundle"
     ],
-    "bridge": "./bridge/action-bridge.html"
+    "bridge": "./action-bridge.html"
   }
 }

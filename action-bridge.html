@@ -1,0 +1,16 @@
+<!doctype html>
+<!--
+  Action bridge. Other agent sites load this page in a hidden frame before they run
+  this site's network. This site shares no actions with other sites: its agents read
+  its own published data and run the verifier in the browser, and nothing here acts
+  for another site's visitor.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="robots" content="noindex">
+    <title>Action bridge</title>
+    <script type="module" src="./bridge-bundle.js"></script>
+  </head>
+  <body></body>
+</html>
